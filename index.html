@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise for Your Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="myMusic" loop>
+    <source src="bday_song.wav" type="audio/wav">
+    Your browser does not support the audio element.
+</audio>
+    
+    <div id="welcome-screen" class="screen active">
+        <p>You have received a special gift!</p>
+        <button id="open-button">Open</button>
+    </div>
+
+    <div id="gallery-screen" class="screen">
+        
+        <h1 id="birthday-message">Happy Birthday!</h1>
+
+        <div class="photo-container">
+            <img src="your_photo_1.jpg" alt="Our Picture 1" class="photo photo-1">
+            <img src="your_photo_2.jpg" alt="Our Picture 2" class="photo photo-2">
+            <img src="your_photo_3.jpg" alt="Our Picture 3" class="photo photo-3">
+            <img src="your_photo_4.jpg" alt="Our Picture 4" class="photo photo-4">
+            <img src="your_photo_5.jpg" alt="Our Picture 5" class="photo photo-5">
+            <img src="your_photo_6.jpg" alt="Our Picture 6" class="photo photo-6">
+            <img src="your_photo_7.jpg" alt="Our Picture 7" class="photo photo-7">
+            <img src="your_photo_8.jpg" alt="Our Picture 8" class="photo photo-8">
+            <img src="your_photo_9.jpg" alt="Our Picture 9" class="photo photo-9">
+            <img src="your_photo_10.jpg" alt="Our Picture 10" class="photo photo-10">
+            <img src="your_photo_11.jpg" alt="Our Picture 11" class="photo photo-11">
+            <img src="your_photo_12.jpg" alt="Our Picture 12" class="photo photo-12">
+        </div>
+        
+    </div>
+    
+    <div id="message-screen" class="screen">
+    <div id="flower-display">
+        <p class="symbol-divider">💐</p>
+    </div>
+    
+    <div id="message-box">
+        <p id="message-text">
+            **Happy Birthday, [Name]!**<br><br>
+            This is my little gift for you. I hope you enjoyed every moment and all the memories we've shared. I made this with all my heart just for you.<br><br>
+            Thank you for being you. I love you always!
+        </p>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

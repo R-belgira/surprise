@@ -1,0 +1,350 @@
+/* ==================================== */
+/* A. Global at Screen Styling */
+/* ==================================== */
+body {
+    background-color: #fce4ec; 
+    font-family: 'Georgia', serif; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.screen {
+    width: 100%;
+    height: 100vh;
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.screen.active {
+    display: flex; 
+    opacity: 1;
+}
+
+/* ==================================== */
+/* B. Welcome Screen Styling (PINK THEME) */
+/* ==================================== */
+#welcome-screen {
+    background: linear-gradient(to bottom right, #ff99aa, #ff6680); 
+    color: white;
+    font-size: 2em;
+    padding: 20px;
+    z-index: 10;
+    box-shadow: 0 0 50px rgba(255, 102, 128, 0.5); 
+}
+
+#open-button {
+    padding: 18px 40px;
+    font-size: 1.8em;
+    border: none;
+    background-color: white;
+    color: #ff6680; 
+    font-weight: bold;
+    border-radius: 50px; 
+    cursor: pointer;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+#open-button:hover {
+    transform: scale(1.1); 
+    background-color: #ffe0e6;
+}
+
+/* ==================================== */
+/* C. Gallery Screen Styling (12 Siksik Photos, Shuffle, Top Message) */
+/* ==================================== */
+#gallery-screen {
+    background-color: #ffffff; 
+    opacity: 0; 
+    position: relative;
+    overflow: hidden; 
+}
+
+/* Elegant Pink Swirl Design - NO CHANGE */
+#gallery-screen::before {
+    content: '';
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 600px;
+    height: 600px;
+    background: #ffc0cb; 
+    border-radius: 50%; 
+    opacity: 0.6;
+    animation: background-swirl 20s linear infinite; 
+    z-index: 2;
+}
+
+/* Secondary Pink Swirl - NO CHANGE */
+#gallery-screen::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; 
+    right: -100px; 
+    width: 400px; 
+    height: 400px;
+    background: #ff99aa; 
+    border-radius: 60% 40% 70% 30% / 30% 70% 30% 70%; 
+    opacity: 0.8;
+    animation: background-swirl 25s linear infinite reverse; 
+    z-index: 3;
+}
+
+
+/* Photo Container - Ito ay ibinaba para sa message */
+/* NEW ADJUSTMENT: Photo Container */
+.photo-container {
+    width: 100%; 
+    height: 100%; 
+    position: relative; 
+    /* IBABABA NATIN ANG CONTAINER PARA MAIWASAN ang overlap sa message. (Tanggalin ang margin-top) */
+    /* NEW: Gamit tayo ng translate para i-shift pataas ang buong cluster */
+    transform: translateY(-50px); /* Inakyat ang buong container ng 50 pixels */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo {
+    width: 120px; 
+    height: 170px; 
+    object-fit: cover; 
+    border-radius: 5px; 
+    border: 4px solid white; 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); 
+    opacity: 0; 
+    position: absolute;
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%) rotate(0deg); 
+    transition: opacity 1s ease-out; 
+    cursor: pointer;
+    z-index: 10;
+}
+
+.photo.revealed {
+    opacity: 1 !important;
+    transition: transform 1.5s ease-out, opacity 1s ease-out; 
+}
+
+/* FINAL SIKSIK NA SHUFFLE POSITIONS (Mas maliit ang Y-axis values) */
+
+/* Left Side (Photos 1-6) */
+.photo-1.revealed { transform: translate(-300px, -150px) rotate(-15deg); z-index: 15; } /* Nilapit sa gitna */
+.photo-2.revealed { transform: translate(-100px, -180px) rotate(5deg); z-index: 16; } /* Nilapit sa gitna */
+.photo-3.revealed { transform: translate(-350px, -50px) rotate(12deg); z-index: 17; } /* Nilapit sa gitna */
+.photo-4.revealed { transform: translate(-150px, 0px) rotate(-8deg); z-index: 18; } /* Nilapit sa gitna */
+.photo-5.revealed { transform: translate(-300px, 150px) rotate(-5deg); z-index: 19; } /* Nilapit sa gitna */
+.photo-6.revealed { transform: translate(-100px, 180px) rotate(25deg); z-index: 20; } /* Nilapit sa gitna */
+
+/* Right Side (Photos 7-12) */
+.photo-7.revealed { transform: translate(300px, -150px) rotate(18deg); z-index: 21; } /* Nilapit sa gitna */
+.photo-8.revealed { transform: translate(100px, -180px) rotate(-5deg); z-index: 22; } /* Nilapit sa gitna */
+.photo-9.revealed { transform: translate(350px, -50px) rotate(-12deg); z-index: 23; } /* Nilapit sa gitna */
+.photo-10.revealed { transform: translate(150px, 0px) rotate(8deg); z-index: 24; } /* Nilapit sa gitna */
+.photo-11.revealed { transform: translate(300px, 150px) rotate(5deg); z-index: 25; } /* Nilapit sa gitna */
+.photo-12.revealed { transform: translate(100px, 180px) rotate(-25deg); z-index: 26; } /* Nilapit sa gitna */
+
+
+/* Birthday Message Styling - MAS MALIIT PA AT NASA PINAKATAAS */
+#birthday-message {
+    position: absolute;
+    top: 2vh; 
+    font-size: 3em; /* Pinaliliit (Mula sa 4em) */
+    color: #d63031; 
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+    opacity: 0; 
+    transition: opacity 1.5s ease-in-out;
+    z-index: 30; 
+}
+
+/* ==================================== */
+/* D. Falling Hearts & E. Keyframes - NO CHANGE */
+/* ==================================== */
+@keyframes rain-hearts {
+    0% { transform: translateY(-100%); opacity: 0.8; }
+    100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes background-swirl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+/* ==================================== */
+/* F. Message Screen Styling (ORIGINAL CSS FLOWER CIRCLE) */
+/* ==================================== */
+
+#message-screen {
+    background: linear-gradient(to bottom, #ffebf0 0%, #ffffff 100%); 
+    flex-direction: column;
+    padding: 20px;
+    opacity: 0;
+}
+
+/* Original CSS Circle Design */
+#flower-display {
+    width: 150px; 
+    height: 150px;
+    background-color: #ffe0e6; 
+    border: 5px solid #ff99aa; 
+    border-radius: 50%; 
+    box-shadow: 0 5px 20px rgba(255, 102, 128, 0.5); 
+    
+    margin: 0 auto 30px auto; 
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out 0.5s;
+    position: relative;
+    z-index: 5;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    color: #d63031;
+}
+
+/* Styling para sa laman ng bilog (hal. 💖) */
+.symbol-divider {
+    font-size: 1em; /* Maliit lang para mag-fit sa loob */
+    color: #d63031;
+    margin: 0;
+}
+/* ==================================== */
+/* F. Message Screen Styling (SPARKLING DOUBLE BORDER) */
+/* ==================================== */
+
+/* ==================================== */
+/* F. Message Screen Styling (FINAL FIX: SCROLLABLE SCREEN) */
+/* ==================================== */
+
+/* ... sa loob ng F. Message Screen Styling ... */
+#message-screen {
+    /* NEW: Pinalitan ng mas malaking background size at animation */
+    background: linear-gradient(135deg, #fbcdd9 0%, #ffffff 50%, #ffe0e6 100%); 
+    background-size: 300% 300%; 
+    animation: gradientShift 15s ease infinite alternate; /* Dahan-dahan ang galaw */
+
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 20px 20px 100px 20px;
+    opacity: 0;
+}
+/* ... */
+/* ... (Mananatili ang lahat ng #flower-display at #message-box styles) ... */
+
+/* Customized Sparkling Circle Design */
+#flower-display {
+    width: 150px; 
+    height: 150px;
+    background-color: #ffffff; /* Gawing white ang loob */
+    border: 5px solid #ff99aa; /* Inner Pink Border */
+    border-radius: 50%; 
+    
+    /* NEW: Dagdag na Shadow/Glow effect para hindi plain */
+    box-shadow: 0 0 0 5px #ffd6e0, /* Outer Light Pink Ring */
+                0 5px 20px rgba(255, 102, 128, 0.7); /* Deep Shadow */
+
+    margin: 0 auto 30px auto; 
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out 0.5s;
+    position: relative;
+    z-index: 5;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Styling para sa letra sa loob ng bilog */
+.initial-letter {
+    font-family: 'Dancing Script', cursive; /* Elegant font */
+    font-size: 4.5em; /* Mas malaki */
+    font-weight: bold;
+    color: #d63031; 
+    margin: 0;
+    /* NEW: Subtle sparkle text shadow */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+/* ... (Mananatili ang lahat ng Message Box at Keyframes) ... */
+
+/* ==================================== */
+/* Message Box at Text Styling - Romantic Design */
+/* ==================================== */
+#message-box {
+    background-color: #ffffff;
+    border: 1px solid #ffccd5; 
+    padding: 35px;
+    width: 64%; 
+    max-width: 650px;
+    border-radius: 20px; 
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255, 102, 128, 0.4); 
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 2s ease-in-out 1s, transform 2s ease-in-out 1s;
+    position: relative;
+    z-index: 10;
+}
+
+#message-text {
+    font-family: 'Dancing Script', cursive; 
+    font-size: 1.6em; 
+    color: #444444;
+    line-height: 1.7;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* 💖 Subtle Romantic Frame Effect */
+#message-box::before {
+    content: '💖'; 
+    position: absolute;
+    top: -15px; 
+    left: 20px;
+    font-size: 2em;
+    color: #ff6680; 
+    animation: pulse 2s infinite;
+}
+#message-box::after {
+    content: '💖';
+    position: absolute;
+    bottom: -15px; 
+    right: 20px;
+    font-size: 2em;
+    color: #ff6680;
+    animation: pulse 2s infinite reverse;
+}
+
+/* Keyframe for romantic pulse */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* Para i-reveal ang message screen elements */
+#message-screen.active #flower-display { 
+    opacity: 1;
+}
+#message-screen.active #message-box {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* NEW: Keyframe for Soft Gradient Background Shift */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
